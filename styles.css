@@ -1,0 +1,357 @@
+/* --- VARIÁVEIS DE COR E LAYOUT --- */
+:root {
+    --color-bg-dark: #000; /* Preto puro, garantido */
+    --color-text-light: #fff; /* Texto Branco */
+    --color-highlight: #fff; /* Destaque AGORA É BRANCO */
+    --color-cta-primary: #fff; /* Fundo CTA: Branco */
+    --color-cta-secondary: #000; /* Texto CTA: Preto */
+    --color-card-bg: rgba(255, 255, 255, 0.05); /* Fundo semi-transparente */
+    --radius: 12px; 
+    --color-neon: #ffffff; /* COR ALTERADA DE AZUL PARA BRANCO */
+    --color-discord: #5865F2; /* Cor padrão Discord */
+}
+
+/* --- ESTILO BASE & PROTEÇÃO DE CONTEÚDO --- */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    min-height: 10vh;
+    overflow-x: hidden; 
+    -webkit-user-select: none; 
+    -ms-user-select: none; 
+    user-select: none; 
+}
+input, textarea { user-select: text; }
+
+/* --- FUNDO DESFOCADO (IMAGE + BLUR LEVE + OVERLAY ESCURO) --- */
+.blurred-background {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; 
+    background-image: url('https://media.discordapp.net/attachments/1437255680309465119/1437362172270477432/wallpaper_2.jpg?ex=69241ad6&is=6922c956&hm=cf1e97629b91fed90aacdd9fdad1bab999a6c7ef8117d7c53bc52e166def7782');
+    background-size: cover; background-attachment: fixed; background-position: center center;
+    filter: blur(1.5px); /* Blur ainda mais leve */
+    position: relative;
+}
+
+.blurred-background::after { 
+    content: ''; 
+    position: absolute; 
+    top: 0; left: 0; 
+    width: 100%; height: 100%; 
+    background: rgba(0, 0, 0, 0.75); /* Overlay alterado para 75% preto */
+    z-index: 0;
+}
+
+.main-container { position: relative; z-index: 1; padding-top: 80px; }
+
+/* --- HEADER --- */
+.header {
+    display: flex; justify-content: space-between; align-items: center; padding: 20px 5%;
+    background-color: rgba(0, 0, 0, 1.0); /* Fundo 100% preto opaco */
+    backdrop-filter: blur(10px); 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); position: fixed; width: 100%; top: 0; z-index: 2000; box-sizing: border-box;
+}
+.logo { font-size: 1.8em; font-weight: 900; color: var(--color-highlight); }
+
+/* ANIMAÇÃO NEON BRANCA */
+.neon-logo { font-family: 'Monoton', cursive; animation: broken-flicker 4s infinite; }
+@keyframes broken-flicker {
+    0%, 100% { color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); opacity: 1; }
+    15% { opacity: 0.1; } 17% { opacity: 1; } 35% { opacity: 0.1; } 40% { opacity: 1; }
+}
+
+.nav { margin-right: auto; margin-left: 30px; } 
+.nav a { text-decoration: none; color: #aaa; margin-left: 30px; font-weight: 500; transition: color 0.3s; }
+.nav a:hover { color: var(--color-highlight); }
+
+.header-actions { display: flex; align-items: center; gap: 15px; }
+
+.icon-button {
+    background: transparent; color: var(--color-highlight); border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.1em;
+    display: flex; justify-content: center; align-items: center; transition: 0.3s; position: relative;
+    text-decoration: none; 
+}
+.icon-button:hover { background-color: rgba(255, 255, 255, 0.1); border-color: var(--color-highlight); }
+
+/* Estilo para o ícone do Discord */
+.discord-icon {
+    border-color: var(--color-discord);
+    color: var(--color-discord);
+}
+.discord-icon:hover { 
+    background-color: rgba(88, 101, 242, 0.15); /* Fundo semi-transparente */
+    border-color: var(--color-discord);
+    color: var(--color-discord);
+}
+
+/* CONTADOR DO CARRINHO */
+#cart-count {
+    position: absolute; top: -5px; right: -5px; background-color: #fff; color: #000;
+    font-size: 0.7em; font-weight: bold; padding: 2px 6px; border-radius: 10px; display: none;
+}
+
+/* --- HERO --- */
+.hero-section { min-height: 50vh; display: flex; justify-content: center; align-items: center; text-align: center; padding: 100px 5% 50px; }
+.hero-content h1 { font-size: 3.2em; font-weight: 900; text-shadow: 0 0 10px rgba(0, 0, 0, 0.8); }
+.cta-button {
+    background-color: var(--color-cta-primary); color: var(--color-cta-secondary); padding: 18px 40px; text-decoration: none; font-weight: 800; border-radius: var(--radius); transition: all 0.2s ease-in-out; margin-top: 30px; display: inline-block; box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.5); border: none;
+}
+.cta-button:hover { background-color: #ddd; transform: translateY(-3px); }
+
+/* --- SEÇÃO DE FEEDBACKS (AGORA APENAS VISUAL COM IMAGEM DE FUNDO VISÍVEL) --- */
+#feedbacks-section {
+    padding: 80px 0; 
+    text-align: center;
+    background-image: url('https://media.discordapp.net/attachments/1437255680309465119/1438502179425226772/wallpaper_Good_Store.png?ex=6923a34d&is=692251cd&hm=973c1defa6fbb2471a179ebe6275e074f52bbd86f4b45eff7961feb101c8616b&=&format=png&quality=lossless&width=1503&height=845');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    /* O overlay foi removido para expor a imagem de fundo desta seção */
+}
+
+#feedbacks-section h2 {
+    position: relative;
+    z-index: 2;
+    color: var(--color-highlight);
+    font-size: 2.5em;
+    margin-bottom: 0; 
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.8); /* Sombra para melhorar contraste */
+}
+
+.content-section { padding: 40px 0; text-align: center; background-color: rgba(255, 255, 255, 0.015); border-top: 1px solid rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.05); margin-bottom: 40px; }
+
+.why-buy-section { background-color: transparent; border: none; margin-bottom: 0; padding: 40px 5%; }
+.benefits-grid { display: flex; justify-content: center; gap: 30px; margin-top: 30px; }
+.benefit-icon { font-size: 2.5em; color: var(--color-highlight); margin-bottom: 10px; }
+
+/* --- PRODUTOS --- */
+.produtos-section { padding: 50px 5%; text-align: center; }
+.produtos-section h2 { font-size: 2em; margin-bottom: 40px; font-weight: 700; color: var(--color-highlight); }
+.categoria-titulo { font-size: 1.5em; font-weight: 600; color: var(--color-highlight); text-align: left; margin: 60px 0 25px 0; border-bottom: 2px solid rgba(255, 255, 255, 0.1); padding-bottom: 5px; }
+.produtos-grid { display: flex; justify-content: flex-start; gap: 30px; flex-wrap: wrap; margin-bottom: 50px; }
+
+.produto-card {
+    background-color: var(--color-card-bg); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--radius); padding: 0; width: 350px; text-align: left; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); transition: box-shadow 0.3s, transform 0.3s; overflow: hidden; 
+}
+.produto-card:hover { box-shadow: 0 8px 20px rgba(255, 255, 255, 0.1); transform: translateY(-5px); }
+.produto-image-container { width: 100%; height: 180px; overflow: hidden; background-color: #222; display: flex; justify-content: center; align-items: center; }
+.produto-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.produto-card:hover .produto-image { transform: scale(1.05); }
+.produto-card-content { padding: 20px; }
+.produto-preco { font-size: 1.5em; font-weight: 700; color: var(--color-highlight); margin: 10px 0; }
+
+/* BOTÕES CARD (FLEX) */
+.card-actions { display: flex; gap: 10px; margin-top: 15px; }
+.btn-buy {
+    flex: 1; background: #fff; color: #000; border: none; padding: 12px; font-weight: 700; border-radius: 6px; cursor: pointer; transition: 0.2s;
+}
+.btn-buy:hover { background: #ddd; }
+.btn-add-cart {
+    width: 45px; background: transparent; border: 1px solid rgba(255,255,255,0.3); color: #fff; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s;
+}
+.btn-add-cart:hover { background: #fff; color: #000; }
+
+/* --- NOTIFICAÇÕES (Popup Original) --- */
+.venda-popup {
+    position: fixed; bottom: 25px; right: 25px; background-color: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.2); color: var(--color-cta-primary); padding: 12px 18px; border-radius: var(--radius); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); font-size: 0.9em; font-weight: 500; display: none; z-index: 3000;
+}
+
+/* --- NOVO: MODAL TELA CHEIA (FULLSCREEN) --- */
+.fullscreen-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.9); backdrop-filter: blur(15px);
+    z-index: 5000; display: none; justify-content: center; align-items: center;
+    animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-content-box {
+    background: #111; border: 1px solid rgba(255,255,255,0.15);
+    width: 90%; max-width: 1100px; height: 85vh; border-radius: 20px;
+    display: flex; position: relative; overflow: hidden; box-shadow: 0 0 50px rgba(255,255,255,0.1);
+}
+
+.modal-close-btn {
+    position: absolute; top: 20px; right: 20px; background: none; border: none;
+    color: #fff; font-size: 2.5em; cursor: pointer; z-index: 10; opacity: 0.7; transition: 0.3s; line-height: 0.5;
+}
+.modal-close-btn:hover { opacity: 1; transform: scale(1.1); color: #ff5555; }
+
+/* Layout Grid do Modal */
+.modal-body { display: flex; width: 100%; height: 100%; }
+.modal-left {
+    flex: 1.5; padding: 50px; border-right: 1px solid rgba(255,255,255,0.1);
+    display: flex; flex-direction: column; justify-content: flex-start; /* Alinha o conteúdo ao topo */
+    overflow-y: auto; /* Permite scroll no conteúdo esquerdo */
+}
+.modal-left img {
+    width: 100%; max-height: 350px; object-fit: cover; border-radius: 12px; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); border: 1px solid #333;
+}
+.modal-left h2 { font-size: 2.5em; margin: 0 0 15px 0; color: #fff; }
+.modal-left p { color: #ccc; line-height: 1.6; font-size: 1.1em; margin-bottom: 30px; }
+
+.modal-right {
+    flex: 1; padding: 50px; background: rgba(255,255,255,0.02);
+    display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+}
+
+.modal-price { font-size: 3.5em; font-weight: 900; margin-bottom: 20px; color: #fff; }
+.modal-quantity { margin-bottom: 40px; display: flex; align-items: center; gap: 15px; font-size: 1.1em; }
+.modal-quantity input {
+    background: #222; border: 1px solid #555; color: #fff; padding: 15px; width: 70px; text-align: center; font-size: 1.2em; border-radius: 8px;
+}
+
+.modal-actions { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+.btn-checkout-large {
+    background: #fff; color: #000; border: none; padding: 22px; font-size: 1.3em; font-weight: 900; border-radius: 10px; cursor: pointer; transition: 0.2s; text-align: center; width: 100%;
+}
+.btn-checkout-large:hover { background: #e0e0e0; transform: scale(1.01); }
+.btn-cart-large {
+    background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.4); padding: 18px; font-size: 1.1em; font-weight: 600; border-radius: 10px; cursor: pointer; transition: 0.2s; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.btn-cart-large:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+/* --- FEEDBACKS NO MODAL --- */
+.product-feedbacks {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+.product-feedbacks h3 {
+    font-size: 1.5em;
+    color: var(--color-neon);
+    margin-bottom: 20px;
+}
+.feedback-item {
+    background: rgba(255,255,255,0.03);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+.feedback-item .stars {
+    color: #ffd700; /* Estrelas em dourado */
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+.feedback-item p {
+    font-size: 0.95em;
+    color: #eee;
+    font-style: italic;
+    margin: 0 0 8px 0;
+}
+.feedback-item span {
+    display: block;
+    font-weight: 600;
+    color: #aaa;
+    font-size: 0.85em;
+}
+
+/* --- TELA DE PIX --- */
+.pix-container {
+    display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    width: 100%; height: 100%; padding: 40px; animation: fadeIn 0.5s;
+}
+.pix-qr-img { width: 280px; height: 280px; border-radius: 10px; border: 8px solid #fff; margin: 30px 0; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+.pix-copy-box {
+    background: #222; 
+    padding: 30px; /* Aumentado */
+    border-radius: 8px; 
+    border: 1px solid #444; 
+    width: 80%; 
+    max-width: 400px;
+    word-break: break-all; 
+    color: #fff; /* Alterado para branco para melhor destaque */
+    font-family: monospace; 
+    margin-bottom: 20px; 
+    user-select: all; 
+    font-size: 1.4em; /* Aumentado */
+    font-weight: bold;
+    text-align: center;
+}
+.pix-timer { color: #fff; font-weight: bold; margin-top: 20px; font-size: 1.2em; }
+
+/* NOVO: Estilo para o Popup de Cópia Rápida */
+.copy-popup {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 255, 0, 0.85); /* Fundo verde padrão (será alterado no JS) */
+    color: #000;
+    padding: 12px 25px;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    font-weight: 700;
+    font-size: 1.1em;
+    z-index: 6000;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+}
+
+@media (max-width: 900px) {
+    .modal-content-box { height: 100vh; width: 100%; border-radius: 0; flex-direction: column; overflow-y: auto; }
+    .modal-body { flex-direction: column; height: auto; }
+    .modal-left { border-right: none; border-bottom: 1px solid #333; padding: 20px; }
+    .modal-right { padding: 20px; }
+    .modal-price { font-size: 2.5em; }
+}
+
+footer { text-align: center; padding: 20px; background-color: rgba(0, 0, 0, 0.8); color: #666; font-size: 0.8em; position: relative; z-index: 100; }
+
+/* ESTILO ATUALIZADO DO BOTÃO DE SUPORTE */
+.support-button {
+ position: fixed;
+ right: 20px;
+ bottom: 20px;
+ background: transparent; /* Fundo transparente */
+ color: var(--color-highlight); /* Texto branco */
+ border: 2px solid var(--color-highlight); /* Borda branca */
+ padding: 12px 18px;
+ border-radius: 8px;
+ font-weight: bold;
+ text-decoration: none;
+ box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+ transition: all 0.3s;
+ z-index: 1000;
+}
+.support-button:hover {
+ background: var(--color-highlight); /* Fundo branco no hover */
+ color: var(--color-bg-dark); /* Texto preto no hover */
+ box-shadow: 0 0 15px var(--color-highlight);
+}
+
+
+.snow-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 4000;
+}
+
+.snowflake {
+    position: absolute;
+    top: -10px;
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    filter: blur(1px);
+    animation-name: snowFall;
+    animation-timing-function: linear;
+}
+
+@keyframes snowFall {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(110vh); }
+}

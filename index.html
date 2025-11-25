@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOOD STORE | @Good Store #7</title>
+    <meta name="description" content="A GOOD STORE oferece o melhor em Contas Premium, Ferramentas Exclusivas, Discord Nitro e serviços digitais com segurança e entrega imediata.">
+    <meta name="keywords" content="Good Store, Discord Nitro, Site Cloner, Esquema Milionario, Contas Premium, Ferramentas Digitais, Cartões">
+    <meta name="author" content="GOOD STORE">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="styles.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Monoton&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+</head>
+<body>
+
+    <div class="blurred-background"></div> 
+    
+    <header class="header">
+        <div class="logo neon-logo" id="main-logo">GOOD STORE</div>
+        <nav class="nav">
+            <a href="#servicos" class="nav-item">SERVIÇOS</a>
+            <a href="#esquemas" class="nav-item">ESQUEMAS</a>
+            <a href="#cartoes" class="nav-item">CARTÕES</a>
+            <a href="#ferramentas" class="nav-item">FERRAMENTAS</a>
+            <a href="#contas-premium" class="nav-item">CONTAS</a>
+        </nav>
+        <div class="header-actions">
+            <a href="https://www.instagram.com/good71._/" target="_blank" class="icon-button" title="Nosso Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://discord.gg/qNtF87sM4r" target="_blank" class="icon-button discord-icon" title="Suporte Rápido no Discord">
+                <i class="fab fa-discord"></i>
+            </a>
+            
+            <button class="icon-button" onclick="toggleSearch()" style="display:none;"><i class="fas fa-search"></i></button>
+            <button class="icon-button" onclick="openCartModal()" style="position: relative;">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </button>
+            </div>
+    </header>
+
+    <div class="main-container"> 
+        
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Acesso Digital Premium. Imediato e Anonimo.</h1>
+                <p>O marketplace confiável para Contas, Ferramentas e Esquemas Digitais. Garantia de Segurança e Suporte VIP.</p>
+                <a href="#produtos-geral" class="cta-button">VER TODOS OS PRODUTOS</a>
+            </div>
+        </section>
+
+        <div id="venda-popup" class="venda-popup" style="display: none;">
+            <span id="venda-info"></span>
+        </div>
+        
+        <section id="feedbacks-section" class="content-section">
+            <h2>GOOD STORE: Confiança e Qualidade Comprovada.</h2>
+        </section>
+
+        <section id="why-buy-section" class="content-section why-buy-section">
+            <h2>Por que escolher a GOOD STORE?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Anonimato e Segurança</h3>
+                    <p>Todas as transações são criptografadas e seu anonimato é nossa prioridade absoluta.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-shipping-fast"></i></div>
+                    <h3>Entrega Imediata</h3>
+                    <p>Acesso liberado em minutos após a confirmação. Digital e rápido.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Suporte VIP 24/7</h3>
+                    <p>Nossa equipe de suporte Discord está sempre pronta para auxiliar com rapidez.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="produtos-geral" class="produtos-section">
+            <h2>Catálogo de Soluções GOOD STORE</h2> 
+            
+            <h3 id="servicos" class="categoria-titulo">🌐 Serviços de Clonagem e Desenvolvimento</h3>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://media.discordapp.net/attachments/1437255680309465119/1440646333026402354/Site_Cloner_Good_Store.png?ex=6926d2f3&is=69258173&hm=ac34dde2bad730dc5e2e295b9e992c0760eb8f160067207f9cd1e0110e283f80&=&format=png&quality=lossless&width=1503&height=845" alt="Imagem de Criação de Sites">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Site Cloner</h3>
+                        <p>Clonamos Absolutamente Qualquer Site que deseja & Integramos Checkout para você pode lucrar com eles !.</p>
+                        <p class="produto-preco">R$ 247,00</p>
+                         <div class="card-actions">
+                             <button class="btn-buy" onclick="openProductModal(1)">COMPRAR</button>
+							 <button class="btn-add-cart" onclick="addToCart(1)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 id="esquemas" class="categoria-titulo">💰 Esquemas e Guias de Lucro</h3>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://media.discordapp.net/attachments/1437255680309465119/1438086247535870034/trampos_good.png?ex=69241a2f&is=6922c8af&hm=763f9f1d2260f98337a4593e9169b6958df04f99c1b2c80f3da19f0db349558a&=&format=png&quality=lossless&width=1496&height=845" alt="Imagem de Dropshipping Guide">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Esquema Milionario (Ensino apenas o esquema as questoes de segurança é com VOCÊ !!!)</h3>
+                        <p>Todas as ferramentas necessarias para você começar a lucrar no mesmo DIA !.</p>
+                        <p class="produto-preco">R$ 631,00</p>
+                        <div class="card-actions">
+                            <button class="btn-buy" onclick="openProductModal(2)">COMPRAR</button>
+                            <button class="btn-add-cart" onclick="addToCart(2)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+			
+
+            <h3 id="cartoes" class="categoria-titulo">💳 Cartões e Dados Digitais</h3>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://media.discordapp.net/attachments/1437255680309465119/1438086109501591593/banner_card_Good_Store.png?ex=69241a0e&is=6922c88e&hm=0ffed3dad8d2989d63a2a7875ed5072ad90d806cddf8cdc85529b4f741ba499b&=&format=png&quality=lossless&width=1496&height=845" alt="Imagem de Gift Card">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Cartão Nubank (R$ 20)</h3>
+                        <p>Dados & Saldo & Live</p>
+                        <p class="produto-preco">R$ 20,00</p>
+                        <div class="card-actions">
+                            <button class="btn-buy" onclick="openProductModal(3)">COMPRAR</button>
+                            <button class="btn-add-cart" onclick="addToCart(3)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="ferramentas" class="categoria-titulo">🛠️ Ferramentas VIP (Scammer)</h3>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://media.discordapp.net/attachments/1437255680309465119/1440382493835395213/Apks_Good_Store.png?ex=69272ebb&is=6925dd3b&hm=b51c588308a249eed91937da51b2f9ac5c1c7804e25df7cfd3afc68fd1afbb88&=&format=png&quality=lossless&width=1496&height=845" alt="Imagem de Ferramentas Placeholder">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Pacote Scripts VIP</h3>
+                        <p>Bot cloner, Spyware & Grabber</p>
+                        <p class="produto-preco">R$ 978,53</p>
+                        <div class="card-actions">
+                            <button class="btn-buy" onclick="openProductModal(4)">COMPRAR</button>
+                            <button class="btn-add-cart" onclick="addToCart(4)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 id="discord" class="categoria-titulo">🎮 Discord Nitro e Especiais</h3>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://media.discordapp.net/attachments/1437255680309465119/1441381877360361472/unnamed.jpg?ex=6926dcfb&is=69258b7b&hm=7445ff44c6ff7d7dcc3394eb8acd787457edf103724aca1f620349652fac385b&=&format=png&width=1126&height=644" alt="Imagem de Discord Nitro">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Discord Nitro (3 Meses)</h3>
+                        <p>Benefícios Nitro completos.</p>
+                        <p class="produto-preco">R$ 29,17</p>
+                        <div class="card-actions">
+                            <button class="btn-buy" onclick="openProductModal(5)">COMPRAR</button>
+                            <button class="btn-add-cart" onclick="addToCart(5)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="contas-premium" class="categoria-titulo">🎬 Contas Premium Streaming</h3>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://images-ext-1.discordapp.net/external/zdEgdhf1G7W2R5jeuo7nMu7IWkUT8uY37nrxmz5waNg/https/cdn.ereemby.com/attachments/17488235863481714imagem.png?format=png&quality=lossless&width=440&height=246" alt="Imagem de Conta Primeere">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Conta Primeere</h3>
+                        <p>Filmes/Séries 4K.</p>
+                        <p class="produto-preco">R$ 12,90</p>
+                        <div class="card-actions">
+                            <button class="btn-buy" onclick="openProductModal(6)">COMPRAR</button>
+                            <button class="btn-add-cart" onclick="addToCart(6)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://images-ext-1.discordapp.net/external/gTDHAgXXnpGWtOuQRVg5xH-6cUt6mnyuJRbDoo_E69M/https/cdn.ereemby.com/attachments/17451816920824711imagem.png?format=png&quality=lossless&width=1502&height=846" alt="Imagem de Conta de Música">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Conta Disney</h3>
+                        <p>Acesso Família ilimitado.</p>
+                        <p class="produto-preco">R$ 16,90</p>
+                        <div class="card-actions">
+                            <button class="btn-buy" onclick="openProductModal(7)">COMPRAR</button>
+                            <button class="btn-add-cart" onclick="addToCart(7)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3 id="Aprovação-goood" class="categoria-titulo">Outros Produtos e Notas</h3>
+            <div class="produtos-grid">
+                <div class="produto-card">
+                    <div class="produto-image-container">
+                        <img class="produto-image" src="https://media.discordapp.net/attachments/1437255680309465119/1441744979629178880/Notas_Falsa_Good_Store.png?ex=6926dda5&is=69258c25&hm=93bb9eedb97796d23fa5b11ce0ff0a02c5aecb581180d91f6fda20d6ee8faf91&=&format=png&quality=lossless&width=1496&height=845" alt="Imagem de Aprovação">
+                    </div>
+                    <div class="produto-card-content">
+                        <h3>Casa das Notas Good Store</h3>
+                        <p>Envio pelo correios direto para o endereço que você pedir ! (tamplate)</p>
+                        <p class="produto-preco">R$ 37.99</p>
+                        <div class="card-actions">
+						<button class="btn-buy" onclick="openProductModal(8)">COMPRAR</button>
+                            <button class="btn-add-cart" onclick="addToCart(8)"><i class="fas fa-cart-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+        
+        <div id="full-modal" class="fullscreen-modal">
+            <div class="modal-content-box">
+                <button class="modal-close-btn" onclick="closeModal()">×</button>
+                
+                <div id="modal-product-body" class="modal-body">
+                    <div class="modal-left">
+                        <img id="m-img" src="" alt="Imagem Produto">
+                        <h2 id="m-title">Nome do Produto</h2>
+                        <p id="m-desc">Descrição detalhada do produto aqui.</p>
+
+                        <div id="product-feedbacks-container" class="product-feedbacks">
+                            </div>
+
+                    </div>
+                    <div class="modal-right">
+                        <div class="modal-price" id="m-price">R$ 0,00</div>
+                        
+                        <div class="modal-quantity" id="qtd-container">
+                            <label>Quantidade:</label>
+                            <input type="number" id="m-qtd" value="1" min="1" onchange="updateModalTotal()">
+                        </div>
+
+                        <div class="modal-actions">
+                            <button class="btn-checkout-large" id="btn-finalizar-compra" onclick="showPixScreen()">
+                                <i class="fas fa-check"></i> FINALIZAR COMPRA
+                            </button>
+                            <button class="btn-cart-large" id="btn-add-modal" onclick="addProductToCartFromModal()">
+                                <i class="fas fa-cart-plus"></i> Adicionar ao Carrinho
+                            </button>
+                            <button class="btn-cart-large" id="btn-clear-cart" onclick="clearCart()" style="display:none;">
+                                <i class="fas fa-trash-alt"></i> Limpar Carrinho
+                            </button>
+                        </div>
+                        <p style="margin-top: 20px; color: #666; font-size: 0.8em; text-align: center;">* Entrega automática via e-mail/painel após confirmação.</p>
+                    </div>
+                </div>
+
+                <div id="pix-screen" class="pix-container">
+                    <h2 style="color: #fff; margin-bottom: 10px; font-size: 2.5em;"><i class="fa-solid fa-handshake"></i> Compra Finalizada!</h2>
+                    
+                    <div style="text-align: center; margin: 0 0 30px 0; padding: 20px; border: 2px solid #00ff88; border-radius: 10px; width: 80%;">
+                        <p style="color: #00ff88; font-size: 1.3em; font-weight: bold; margin: 0;">Obrigado! Para confirmar seu pedido, realize o PIX abaixo:</p>
+                        <p style="color: #aaa; margin-top: 10px; font-size: 0.9em;">Seu pedido será processado automaticamente após a confirmação do pagamento.</p>
+                    </div>
+                    
+                    <div class="pix-copy-box" id="pix-key-display">
+                        goodtrampos@gmail.com
+                    </div>
+                    
+                    <button class="btn-checkout-large" style="width: auto; padding: 15px 40px;" onclick="copyPixKey()">
+                        <i class="far fa-copy"></i> Copiar Chave PIX
+                    </button>
+
+                    <div class="pix-timer">Aguardando pagamento... <span id="timer" style="color: #00ff88;">10:00</span></div>
+                    
+                    <a href="https://discord.gg/qNtF87sM4r" target="_blank" class="btn-cart-large" style="width: auto; padding: 15px 40px; margin-top: 20px; border-color: #5865F2; color: #5865F2;">
+                        <i class="fab fa-discord"></i> Precisa de Ajuda? Suporte
+                    </a>
+                </div>
+                </div>
+        </div>
+        <footer>GOOD STORE © 2025. Todos os Direitos Reservados. Anonimato e Segurança Garantidos.</footer>
+
+    </div> 
+    
+    <script src="scripts.js"></script>
+
+<a href="https://discord.gg/qNtF87sM4r" target="_blank" class="support-button">Suporte</a>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const snowContainer = document.createElement("div");
+    snowContainer.className = "snow-container";
+    document.body.appendChild(snowContainer);
+
+    function createSnowflake() {
+        const snowflake = document.createElement("div");
+        snowflake.className = "snowflake";
+        snowflake.style.left = Math.random() * window.innerWidth + "px";
+        snowflake.style.animationDuration = 3 + Math.random() * 5 + "s";
+        snowflake.style.opacity = Math.random();
+        snowflake.style.transform = "scale(" + (0.4 + Math.random() * 0.8) + ")";
+        snowContainer.appendChild(snowflake);
+
+        setTimeout(() => snowflake.remove(), 8000);
+    }
+
+    setInterval(createSnowflake, 150);
+});
+</script>
+
+</body>
+</html>
